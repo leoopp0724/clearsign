@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>看懂再簽 ClearSign｜合約陷阱 × 估價單防盤子透視鏡</title>
+<meta name="description" content="簽名掏錢前 30 秒先照一下：隱私塗黑個資、AI 白話拆解合約與維修／裝潢／PM 報價單、台灣法規庫亮燈、安全必換試算砍價、不吵架協商腳本一鍵複製。">
+<meta property="og:title" content="看懂再簽 ClearSign｜合約 × 估價單 雙核透視鏡">
+<meta property="og:description" content="租屋合約、打工契約、修車裝潢估價單、PM 外包報價一鍵檢查：塗黑個資、法規亮燈、即時砍價試算、不吵架協商腳本。">
+<meta property="og:image" content="assets/hero.jpg">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<style>
+/* =========================================================
+   視覺設計：北歐暖紙信任風格（深海藍主色 × 溫潤米白 × 語意三燈號）
+   ========================================================= */
+:root{
+  --bg:#F7F5F0;         /* 溫潤米白紙底 */
+  --card:#FFFFFF;       /* 純白文件卡片 */
+  --soft:#F1EFE8;       /* 次要淺底 */
+  --line:#DDD9CE;       /* 細緻暖灰線條 */
+  --ink:#1F242B;        /* 深墨炭文字 */
+  --ink2:#5A6270;       /* 次要說明文字 */
+  --navy:#1E3A5F;       /* 深海信任藍主色 */
+  --navy-bg:#EAF0F7;
+  --teal:#157F6E;       /* 驗證通過青綠 */
+  --teal-bg:#E6F4F1;
+  --amber:#C26A06;      /* 警語琥珀黃 */
+  --amber-bg:#FEF4E4;
+  --red:#B91C1C;        /* 高風險警示紅 */
+  --red-bg:#FDECEC;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:16.5px;
+  line-height:1.65;
+}
+a{color:var(--navy)}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* 頁首 */
+header.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:25}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand img{width:38px;height:38px;object-fit:contain}
+.brand b{font-size:20px;letter-spacing:.3px;color:var(--navy)}
+.brand small{display:block;font-size:12.5px;color:var(--ink2);line-height:1.2}
+.top .sp{flex:1}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);white-space:nowrap}
+.badge .dot{width:9px;height:9px;border-radius:50%;background:#999}
+.badge.server .dot{background:var(--teal)}
+.badge.key .dot{background:var(--navy)}
+.badge.demo .dot{background:var(--amber)}
+.iconbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;cursor:pointer;font-size:14.5px;font-weight:600;transition:.15s}
+.iconbtn:hover{border-color:var(--navy);color:var(--navy);background:var(--navy-bg)}
+
+/* 服務定位邊界聲明 */
+.notice{background:var(--amber-bg);border-bottom:1px solid #F3DCBA;color:#7C4407;font-size:14.5px}
+.notice .wrap{display:flex;gap:10px;align-items:flex-start;padding-top:9px;padding-bottom:9px}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.12fr .95fr;gap:28px;align-items:center;padding:28px 0 12px}
+.hero h1{font-size:33px;line-height:1.28;margin:0 0 10px;color:var(--navy);letter-spacing:-.2px}
+.hero p{color:var(--ink2);margin:0 0 16px;font-size:16px}
+.hero .media{border-radius:16px;border:1px solid var(--line);background:var(--card);overflow:hidden;box-shadow:0 10px 30px rgba(30,58,95,.07)}
+.hero img{width:100%;display:block}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lines div{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:14px}
+.lines b{color:var(--navy)}
+
+/* 使用場景切換（生活模式 vs 職場 PM 模式） */
+.audbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin:16px 0 14px}
+.audbar .lbl{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;color:var(--navy)}
+.seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px;gap:4px}
+.seg button{border:0;background:transparent;padding:7px 14px;border-radius:8px;cursor:pointer;font-size:14.5px;font-weight:600;color:var(--ink2);transition:.15s;white-space:nowrap}
+.seg button.on{background:var(--navy);color:#fff;box-shadow:0 2px 6px rgba(30,58,95,.18)}
+
+/* 主分頁 */
+.tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.tab{flex:1;min-width:160px;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 12px;border:1px solid var(--line);background:var(--card);border-radius:var(--r);cursor:pointer;font-size:16.5px;font-weight:700;color:var(--ink2);transition:.15s}
+.tab:hover{border-color:var(--navy)}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;font-size:13px}
+.panel{display:none}.panel.on{display:block}
+
+/* 卡片與按鈕 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:16px;box-shadow:0 2px 10px rgba(31,36,43,.03)}
+.card h2{font-size:21px;margin:0 0 4px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:var(--navy)}
+.card h2 .tag{font-size:12.5px;font-weight:700;color:var(--teal);background:var(--teal-bg);border-radius:99px;padding:2px 10px}
+.card .sub{color:var(--ink2);margin:0 0 15px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 16px;border-radius:11px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px;font-weight:600;text-decoration:none;transition:.15s}
+.btn:hover:not(:disabled){border-color:var(--navy);color:var(--navy);background:var(--navy-bg)}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.pri:hover:not(:disabled){filter:brightness(1.12);color:#fff;background:var(--navy)}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.teal:hover:not(:disabled){filter:brightness(1.08);color:#fff;background:var(--teal);border-color:var(--teal)}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn.danger.solid{background:var(--red);color:#fff}
+.btn.danger.solid:hover:not(:disabled){filter:brightness(1.08);background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{min-height:36px;padding:5px 12px;font-size:13.5px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input[type=file]{display:none}
+.hint{font-size:14px;color:var(--ink2)}
+
+/* 輸入方式切換（圖片遮罩 vs 文字快查） */
+.inmode{display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:12px;flex-wrap:wrap}
+.inmode button{border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:7px 14px;cursor:pointer;font-size:14.5px;font-weight:600;color:var(--ink2)}
+.inmode button.on{background:var(--navy-bg);border-color:var(--navy);color:var(--navy)}
+
+/* 範例樣張格 */
+.sample-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.sample-btn{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 12px;cursor:pointer;transition:.15s}
+.sample-btn:hover{border-color:var(--navy);background:var(--navy-bg)}
+.sample-btn b{display:block;font-size:14.5px;color:var(--navy);margin-bottom:2px}
+.sample-btn small{display:block;font-size:12.5px;color:var(--ink2);line-height:1.35}
+.sample-btn.pm-mark{border-style:dashed}
+
+/* 遮罩畫布 */
+.canvasbox{margin-top:16px;display:none}
+.canvasbox.on{display:block}
+.cv-wrap{border:1.5px dashed var(--line);border-radius:12px;overflow:hidden;background:#EAE7DF;text-align:center}
+#maskCanvas{max-width:100%;max-height:660px;width:auto;height:auto;display:block;margin:0 auto;touch-action:none;cursor:crosshair}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.toolbar label{display:flex;align-items:center;gap:8px;font-size:14.5px}
+input[type=range]{accent-color:var(--navy);width:140px}
+.privacy-tip{background:var(--teal-bg);color:#0F574B;border-radius:10px;padding:10px 14px;font-size:14.5px;display:flex;gap:9px;align-items:flex-start}
+
+/* 文字貼上區 */
+.text-pane{display:none}
+.text-pane.on{display:block}
+.text-pane textarea{width:100%;min-height:165px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);resize:vertical;line-height:1.6}
+.text-pane textarea:focus{outline:2px solid rgba(30,58,95,.25);border-color:var(--navy);background:#fff}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.quick-chips button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px;font-size:13px;cursor:pointer;color:var(--ink2)}
+.quick-chips button:hover{border-color:var(--navy);color:var(--navy)}
+
+/* 狀態與載入 */
+.loading{display:none;align-items:center;gap:12px;padding:13px 16px;border-radius:12px;background:var(--navy-bg);color:var(--navy);margin-top:14px;font-weight:600}
+.loading.on{display:flex}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid #C5D4E6;border-top-color:var(--navy);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{background:var(--red-bg);color:var(--red);border:1px solid #F2B8B8;border-radius:10px;padding:10px 14px;margin-top:12px;display:none}
+.err.on{display:block}
+
+/* 體檢結果頁：摘要標頭與並排對照 */
+.doc-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.doc-head .title{font-size:19px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:99px}
+.pill.red{background:var(--red-bg);color:var(--red)}
+.pill.yellow{background:var(--amber-bg);color:var(--amber)}
+.pill.green{background:var(--teal-bg);color:var(--teal)}
+.pill.navy{background:var(--navy-bg);color:var(--navy)}
+.split-view{display:grid;grid-template-columns:1fr;gap:16px}
+.split-view.has-img{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr)}
+.src-side img{width:100%;border-radius:12px;border:1px solid var(--line);position:sticky;top:86px;background:#fff}
+
+/* 紅黃綠法規亮燈卡 */
+.red-banner{background:var(--red);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px;font-weight:700;font-size:15.5px;display:flex;gap:10px;align-items:flex-start}
+.risk{border-radius:12px;padding:15px 17px;margin-bottom:11px;border:1px solid}
+.risk.red{background:var(--red-bg);border-color:#EEBDBD}
+.risk.yellow{background:var(--amber-bg);border-color:#F2D8AE}
+.risk.green{background:var(--teal-bg);border-color:#B7DED6}
+.risk h3{margin:0 0 6px;font-size:17.5px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.light{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.75)}
+.light.red{background:var(--red)}.light.yellow{background:var(--amber)}.light.green{background:var(--teal)}
+.risk .meta{font-size:13.5px;color:var(--ink2);margin-bottom:6px}
+.risk .adv{font-weight:700;margin-top:7px;font-size:14.5px}
+.risk .lawref{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:13px;font-weight:600;color:var(--navy);background:#fff;padding:4px 10px;border-radius:8px;border:1px solid var(--line);text-decoration:none}
+.risk .lawref:hover{border-color:var(--navy)}
+
+/* 特色工具 1：報價單安全砍價試算器 */
+.calc-board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.calc-board .stat small{display:block;font-size:12.5px;opacity:.78}
+.calc-board .stat b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.25;margin-top:2px}
+.calc-board .stat.saved b{color:#7AEAD6}
+.qitem{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px;background:#fff;transition:.15s}
+.qitem.dropped{opacity:.58;background:var(--soft)}
+.qitem input[type=checkbox]{width:21px;height:21px;margin-top:3px;accent-color:var(--navy);cursor:pointer;flex:none}
+.qitem .qmain{flex:1;min-width:0}
+.qitem .qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.qitem .qname{font-weight:700;font-size:16.5px}
+.qitem.dropped .qname{text-decoration:line-through}
+.qitem .qprice{font-weight:800;font-size:17px;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qitem .qdesc{font-size:14px;color:var(--ink2);margin-top:4px}
+
+/* 特色工具 2：不吵架協商腳本卡 */
+.script-box{border:1.5px solid var(--navy);border-radius:14px;padding:18px;background:#FCFCFA}
+.script-tabs{display:flex;gap:8px;margin:10px 0 12px;flex-wrap:wrap}
+.script-tabs button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 14px;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink2)}
+.script-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.script-text{width:100%;min-height:150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.65;color:var(--ink)}
+
+/* 抽取明細列表 */
+.clause-row{border:1px solid var(--line);border-radius:11px;padding:11px 14px;margin-bottom:8px;background:var(--bg)}
+.clause-row .ctop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+.clause-row .corig{font-size:13.5px;color:var(--ink2);margin-bottom:4px}
+
+/* 檢查紀錄 */
+.hist-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.hist-item:last-child{border-bottom:0}
+.empty{text-align:center;color:var(--ink2);padding:26px}
+
+/* 對話框與提示 */
+.modal{position:fixed;inset:0;background:rgba(20,28,38,.52);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.dialog{background:#fff;border-radius:16px;max-width:540px;width:100%;padding:22px;max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.22)}
+.dialog h3{margin:0 0 10px;font-size:19.5px;color:var(--navy)}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.opt input{margin-top:5px;accent-color:var(--navy)}
+.opt small{display:block;color:var(--ink2);font-size:13.5px}
+.field{display:block;margin-bottom:10px}
+.field span{display:block;font-size:13.5px;color:var(--ink2);margin-bottom:3px;font-weight:600}
+.field input,.field select{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:99px;font-size:14.5px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;z-index:60;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.toast.on{opacity:1}
+
+footer{border-top:1px solid var(--line);background:var(--card);margin-top:34px;padding:22px 0;font-size:14px;color:var(--ink2)}
+footer b{color:var(--ink)}
+
+/* 手機與平板響應式 */
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:18px}
+  .hero h1{font-size:26px}
+  .sample-grid{grid-template-columns:1fr 1fr}
+  .split-view.has-img{grid-template-columns:1fr}
+  .src-side img{position:static;max-height:280px;object-fit:contain;background:#EAE7DF}
+  .calc-board{grid-template-columns:1fr}
+  .brand small,.badge .txt,.iconbtn .txt{display:none}
+}
+@media (max-width:480px){
+  .sample-grid,.lines{grid-template-columns:1fr}
+  .tab{min-width:0;font-size:14.5px;padding:11px 6px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= SVG 線條圖示庫 ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M18 3l3 3-9.5 9.5-3-3z"/><path d="M8.5 12.5C6 12.5 4 14.5 4 17c0 1.5-1 2.5-1 2.5s5 1 7-1c1.4-1.4 1.5-3.5.5-5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<!-- ================= 頁首 ================= -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="看懂再簽 ClearSign 首頁">
+      <img src="assets/logo.png" alt="">
+      <div><b>看懂再簽 ClearSign</b><small>合約陷阱 × 估價單透視｜簽名掏錢前先照一下</small></div>
+    </a>
+    <div class="sp"></div>
+    <span id="modeBadge" class="badge" title="目前 AI 連線模式"><span class="dot"></span><span class="txt">偵測中…</span></span>
+    <button class="iconbtn" id="btnSettings" aria-label="開發測試設定"><svg class="i"><use href="#i-gear"/></svg><span class="txt">開發測試設定</span></button>
+  </div>
+</header>
+
+<!-- 服務邊界聲明 -->
+<div class="notice" role="note">
+  <div class="wrap"><svg class="i"><use href="#i-alert"/></svg>
+    <span><b>服務定位聲明：</b>本系統僅供條文翻譯、報價拆解與台灣公開定型化契約／勞動法規提醒，無法取代正式律師諮詢或專業鑑定；遇爭議可撥 <b>1950</b> 消保專線或 <b>1955</b> 勞工專線。</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- ================= Hero ================= -->
+  <section class="hero">
+    <div>
+      <h1>簽名掏錢前 30 秒，<br>先看懂再決定</h1>
+      <p>租屋合約怕霸王條款、修車裝潢看不懂估價單、或是進公司當 PM 要審廠商報價？拍張照（先塗黑個資）或貼上文字，馬上拆出地雷條文、算清必花與可省金額，還幫你寫好不吵架的協商話術。</p>
+      <div class="lines">
+        <div><b>防線 1</b>｜個資先塗黑再送出</div>
+        <div><b>防線 2</b>｜AI 只翻譯拆項，不亂判違法</div>
+        <div><b>防線 3</b>｜台灣公開法規庫確定亮燈</div>
+        <div><b>特色工具</b>｜安全砍價試算 ＋ 協商話術</div>
+      </div>
+    </div>
+    <div class="media"><img src="assets/hero.jpg" alt="用放大鏡檢視合約條文與維修報價單的插圖"></div>
+  </section>
+
+  <!-- ================= 生活版 / 職場 PM 版切換 ================= -->
+  <div class="audbar">
+    <div class="lbl"><svg class="i"><use href="#i-shield"/></svg>使用情境切換（可隨時改，結果會即時重算）：</div>
+    <div class="seg" id="audSeg" role="group" aria-label="使用情境模式">
+      <button type="button" data-aud="life" class="on">🏠 日常生活模式（租屋／修車／打工／裝潢）</button>
+      <button type="button" data-aud="pm">📊 職場 PM 模式（廠商報價／委外與 NDA 驗收）</button>
+    </div>
+  </div>
+
+  <!-- ================= 主分頁 ================= -->
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="scan" aria-selected="true"><span class="n">1</span>上傳文件與去識別化</button>
+    <button class="tab" role="tab" data-tab="report" aria-selected="false"><span class="n">2</span>體檢結果 × 試算協商</button>
+    <button class="tab" role="tab" data-tab="hist" aria-selected="false"><span class="n">3</span>我的省錢檢查紀錄</button>
+  </nav>
+
+  <!-- ============ 分頁 1：上傳文件與遮蔽個資 ============ -->
+  <section class="panel on" id="p-scan">
+    <div class="card">
+      <h2><svg class="i"><use href="#i-shield"/></svg>步驟 1｜放進合約或估價單 <span class="tag">合約 × 報價雙核</span></h2>
+      <p class="sub">同一個視窗就能處理「純合約」、「純估價單」、或「報價＋條款印在同一張的混合單」。</p>
+
+      <div class="inmode" id="inMode">
+        <button type="button" data-in="img" class="on">📷 拍照／圖片遮罩檢查（推薦）</button>
+        <button type="button" data-in="txt">📝 直接貼上 LINE／Email 文字（免拍照）</button>
+      </div>
+
+      <!-- 圖片輸入面板 -->
+      <div id="paneImg">
+        <div class="row">
+          <label class="btn pri" for="docFile"><svg class="i"><use href="#i-upload"/></svg>上傳／拍攝合約或報價單</label>
+          <input type="file" id="docFile" accept="image/*" capture="environment">
+          <span class="hint">照片先留在你的瀏覽器塗黑個資，不會直接公開。</span>
+        </div>
+
+        <p style="margin:14px 0 4px;font-weight:700;font-size:14.5px;color:var(--navy)">或直接載入 4 種真實情境樣張實測（免找文件）：</p>
+        <div class="sample-grid">
+          <button type="button" class="sample-btn" data-sample="lease"><b>🏠 惡房東租屋合約</b><small>藏 3 個月押金、禁設籍報稅、修繕全推房客</small></button>
+          <button type="button" class="sample-btn" data-sample="quote"><b>🛵 機車行灌水估價單</b><small>煞車必換混入全套積碳「一式」$8,850</small></button>
+          <button type="button" class="sample-btn" data-sample="hybrid"><b>🛠️ 裝潢「報價×合約」單</b><small>A+B 混合：預付 100% 不退＋損毀全免責</small></button>
+          <button type="button" class="sample-btn pm-mark" data-sample="pm"><b>📊 職場 PM 外包合約</b><small>預付 80% 無驗收標準＋智財全歸廠商</small></button>
+        </div>
+
+        <div class="canvasbox" id="maskBox">
+          <div class="privacy-tip" style="margin-bottom:10px"><svg class="i"><use href="#i-brush"/></svg><span><b>防線 1（個資塗黑）</b>：請先用滑鼠或手指把圖上方的「姓名、電話、身分證、車牌、住址」塗黑再送出。</span></div>
+          <div class="toolbar">
+            <label>筆刷大小 <input type="range" id="brush" min="12" max="140" value="44"></label>
+            <button type="button" class="btn sm" id="btnUndo"><svg class="i"><use href="#i-undo"/></svg>復原一筆</button>
+            <button type="button" class="btn sm" id="btnClearMask"><svg class="i"><use href="#i-trash"/></svg>清除遮罩</button>
+            <span class="hint" id="strokeCount">尚未塗抹</span>
+          </div>
+          <div class="cv-wrap"><canvas id="maskCanvas"></canvas></div>
+          <div class="row" style="margin-top:14px">
+            <button type="button" class="btn pri" id="btnSendImg"><svg class="i"><use href="#i-scan"/></svg>確認已去識別化，開始體檢</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 文字輸入面板 -->
+      <div class="text-pane" id="paneTxt">
+        <p class="hint" style="margin:0 0 8px">收到房東／老闆／車行傳來的 LINE 訊息或報價文字？貼在下面（記得先把姓名電話刪掉）：</p>
+        <div class="quick-chips" id="txtChips">
+          <button type="button" data-txt="labor">打工陷阱例句（試用期打八折／遲到扣半日薪）</button>
+          <button type="button" data-txt="ac">冷氣清洗師傅 LINE 報價（冷媒＋全套清洗一式）</button>
+          <button type="button" data-txt="pmtxt">PM 外包開發文字條款（一式 $15 萬、無限改稿）</button>
+        </div>
+        <textarea id="txtInput" placeholder="請貼上合約條文或估價明細文字…"></textarea>
+        <div class="row" style="margin-top:12px">
+          <button type="button" class="btn pri" id="btnSendTxt"><svg class="i"><use href="#i-scan"/></svg>立刻文字掃雷</button>
+        </div>
+      </div>
+
+      <div class="loading" id="scanLoading"><div class="spin"></div><span>正在分析條文與報價明細，並對照台灣公開法規庫…<span class="wait"></span></span></div>
+      <div class="err" id="scanErr"></div>
+    </div>
+  </section>
+
+  <!-- ============ 分頁 2：體檢結果 × 砍價試算 × 協商腳本 ============ -->
+  <section class="panel" id="p-report">
+    <div id="reportEmpty" class="card empty">
+      還沒有檢查中的文件。請先到第 1 步上傳圖片（或點任一範例樣張）。
+    </div>
+
+    <div id="reportBody" style="display:none">
+      <!-- 主體對照卡片 -->
+      <div class="card">
+        <div class="doc-head">
+          <div class="title"><svg class="i"><use href="#i-scan"/></svg><span id="docTitle">文件分析結果</span> <span id="audTag" class="pill navy">日常生活模式</span></div>
+          <div class="row">
+            <button type="button" class="btn sm" id="btnBackScan">換一張文件</button>
+          </div>
+        </div>
+
+        <div class="split-view" id="splitView">
+          <div class="src-side" id="srcSide" style="display:none">
+            <p class="hint" style="margin:0 0 6px;font-weight:600">送出給 AI 的去識別化畫面（個資已遮蔽）：</p>
+            <img id="sentImg" alt="送出分析的去識別化圖片">
+          </div>
+          <div>
+            <div id="riskArea"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 特色工具 1：報價單砍價試算器 -->
+      <div class="card" id="quoteCard" style="display:none">
+        <div class="doc-head" style="margin-bottom:14px">
+          <div>
+            <h2><svg class="i"><use href="#i-calc"/></svg>安全必換 vs 可延後「砍價試算器」<span class="tag">特色工具</span></h2>
+            <p class="sub" style="margin:2px 0 0">把非急迫保養或模糊「一式」項目取消勾選，馬上算出這次真正該花多少錢，下面的協商腳本也會同步更新！</p>
+          </div>
+          <div class="row">
+            <button type="button" class="btn sm teal" id="btnKeepSafe"><svg class="i"><use href="#i-check"/></svg>一鍵只留安全／標準項</button>
+            <button type="button" class="btn sm" id="btnCheckAll">全部勾選</button>
+          </div>
+        </div>
+
+        <div class="calc-board">
+          <div class="stat"><small>原估價單總額</small><b id="calcOrig">NT$ 0</b></div>
+          <div class="stat"><small>勾選後本次實付</small><b id="calcKeep">NT$ 0</b></div>
+          <div class="stat saved"><small>這次幫你現場守住</small><b id="calcSave">NT$ 0 (0%)</b></div>
+        </div>
+
+        <div id="quoteList"></div>
+      </div>
+
+      <!-- 特色工具 2：不吵架協商腳本卡 + PNG 討論圖卡 -->
+      <div class="card">
+        <h2><svg class="i"><use href="#i-msg"/></svg>「不吵架協商腳本」生成器 <span class="tag">一鍵複製／匯出圖卡</span></h2>
+        <p class="sub">照著你剛才勾掉的報價與抓到的地雷條文，自動整理成不撕破臉、有理有據的問法。</p>
+        <div class="script-box">
+          <div class="script-tabs" id="scriptTabs">
+            <button type="button" data-st="shop" class="on">🗣️ 現場禮貌問老闆／師傅版</button>
+            <button type="button" data-st="line">📱 LINE 傳給房東／HR／廠商版</button>
+          </div>
+          <textarea class="script-text" id="scriptText"></textarea>
+          <div class="row" style="margin-top:12px">
+            <button type="button" class="btn pri" id="btnCopyScript"><svg class="i"><use href="#i-copy"/></svg>一鍵複製這段話術</button>
+            <button type="button" class="btn" id="btnMemoPng"><svg class="i"><use href="#i-download"/></svg>下載防坑討論備忘圖卡（PNG）</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI 抽取明細（防線 2 透明度：讓人核對白話翻譯與信心） -->
+      <div class="card">
+        <h2><svg class="i"><use href="#i-image"/></svg>AI 原文抽取與白話翻譯明細 <span class="tag">防線 2 人工複核</span></h2>
+        <p class="sub">以下為 AI 從文件抽出的原文摘要與白話解釋；反光模糊項目會標示低／中信心，請以紙本原件為準。</p>
+        <div id="clauseList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 分頁 3：本機省錢檢查紀錄 ============ -->
+  <section class="panel" id="p-hist">
+    <div class="card">
+      <div class="doc-head">
+        <div>
+          <h2><svg class="i"><use href="#i-history"/></svg>我的防坑省錢紀錄</h2>
+          <p class="sub" style="margin:2px 0 0">資料僅儲存在這台瀏覽器（localStorage），絕不上傳個人文件。</p>
+        </div>
+        <button type="button" class="btn sm danger solid" id="btnWipe"><svg class="i"><use href="#i-trash"/></svg>一鍵清空全部紀錄與本機 Key</button>
+      </div>
+      <div id="histSummary" style="margin-bottom:12px;font-weight:700;color:var(--navy)"></div>
+      <div id="histList"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 頁尾 -->
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 6px"><b>本系統僅供文件翻譯整理與台灣公開法規提醒，無法取代律師專業諮詢或消保／技師鑑定。</b></p>
+    <p style="margin:0 0 6px">內建規則整理自內政部《住宅租賃定型化契約應記載及不得記載事項》、勞動部《勞動基準法》／《最低工資法》、行政院消保會與經濟部《汽車維修定型化契約》公開規範。</p>
+    <p style="margin:0">© 看懂再簽 ClearSign · 合約 × 估價單 雙核透視鏡</p>
+  </div>
+</footer>
+
+<!-- 開發測試設定視窗 -->
+<div class="modal" id="settings" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="dialog">
+    <h3 id="setTitle">開發測試設定</h3>
+    <p class="hint" style="margin-top:0">平常維持「自動判斷」即可；上台展示萬一網路不穩或額度滿了，可手動切到「模擬展示模式」保底。</p>
+    <label class="opt"><input type="radio" name="mode" value="auto"><span><b>自動判斷（建議）</b><small>部署在 Vercel 並設好 GEMINI_API_KEY 時自動走雲端 AI；否則有本機 Key 用本機，都沒有就用模擬展示。</small></span></label>
+    <label class="opt"><input type="radio" name="mode" value="server"><span><b>雲端後端 /api/analyze</b><small>API Key 藏在 Vercel 環境變數，原始碼完全看不到。</small></span></label>
+    <label class="opt"><input type="radio" name="mode" value="key"><span><b>本機暫存 Gemini Key</b><small>Key 只存這台裝置的瀏覽器，僅限自己測試用。</small></span></label>
+    <label class="opt"><input type="radio" name="mode" value="demo"><span><b>內建模擬展示模式</b><small>免 Key、免網路，四組預設樣張與例句可直接跑完整流程。</small></span></label>
+    <label class="field"><span>Gemini API Key（本機測試模式才需要）</span><input type="password" id="keyInput" placeholder="AIza…" autocomplete="off"></label>
+    <label class="field"><span>主要模型（失敗自動備援另一個）</span>
+      <select id="modelSel">
+        <option value="gemini-4-hydrogen">gemini-4-hydrogen（主模型）</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash（備援）</option>
+      </select>
+    </label>
+    <p class="hint" id="setStatus"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button type="button" class="btn" id="btnForgetKey">刪除本機 Key</button>
+      <button type="button" class="btn pri" id="btnSaveSet">儲存設定</button>
+    </div>
+  </div>
+</div>
+
+<!-- 圖卡預覽（下載備案） -->
+<div class="modal" id="cardModal" role="dialog" aria-modal="true">
+  <div class="dialog" style="text-align:center">
+    <h3>防坑討論備忘圖卡</h3>
+    <p class="hint" style="margin-top:0">若瀏覽器未自動下載，請在圖片上按右鍵（或手機長按）儲存，傳給家人或同事討論！</p>
+    <img id="cardImg" alt="防坑討論備忘圖卡" style="width:100%;border:1px solid var(--line);border-radius:10px">
+    <div class="row" style="justify-content:flex-end;margin-top:12px"><button type="button" class="btn pri" id="cardClose">關閉</button></div>
+  </div>
+</div>
+
+<!-- 通用確認框 -->
+<div class="modal" id="ask" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <h3 id="askTitle"></h3>
+    <p id="askMsg" style="margin-top:0"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button type="button" class="btn" id="askNo">取消</button>
+      <button type="button" class="btn pri" id="askYes">確定</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =============================================================
+   0. 共用工具
+   ============================================================= */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = id => `<svg class="i"><use href="#i-${id}"/></svg>`;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmtNT = n => 'NT$ ' + Math.round(Number(n) || 0).toLocaleString('en-US');
+
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch{ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch{ return false; } },
+  del(k){ try{ localStorage.removeItem(k); }catch{} }
+};
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2400);
+}
+function ask(title, msg, yes = '確定', danger = false){
+  return new Promise(res => {
+    $('#askTitle').textContent = title; $('#askMsg').textContent = msg;
+    const y = $('#askYes'); y.textContent = yes; y.className = 'btn ' + (danger ? 'danger solid' : 'pri');
+    $('#ask').classList.add('on');
+    const done = v => { $('#ask').classList.remove('on'); y.onclick = $('#askNo').onclick = null; res(v); };
+    y.onclick = () => done(true); $('#askNo').onclick = () => done(false);
+  });
+}
+
+/* =============================================================
+   1. 確定性台灣公開法規與消保原則規則庫（TW_RULES）
+   -------------------------------------------------------------
+   原則：AI 只抽出條款 tags 與原文摘要，是否觸發紅黃燈完全由程式決定。
+   每個連結皆對應真實政府與法規說明頁面。
+   ============================================================= */
+const LINKS = {
+  lease: 'https://epaper.land.gov.taipei/LAND/attachments/2025117-1.pdf',
+  labor: 'https://www.mol.gov.tw/topic/3066/5837/',
+  cpc:   'https://cpc.ey.gov.tw/Page/6A1E96411F78365C',
+  car:   'https://www.ey.gov.tw/Page/8F51FEE53AB45EA9/4cadfe47-61b6-429d-b205-271c21cd9dae'
+};
+
+const TW_RULES = [
+  // ---- 租屋定型化契約 ----
+  {
+    id:'deposit_over_2m', level:'red', modes:['life','pm'],
+    tags:['DEPOSIT_OVER_2M'], keywords:['3個月','三個月','3 個月','押金超過2個月'],
+    title:'租屋押金超過「2 個月租金」法定上限',
+    basis:'《住宅租賃定型化契約應記載及不得記載事項》／土地法第 99 條',
+    reason:'住宅租賃押金最高不得超過 2 個月租金總額；超過部分房客依法得要求抵付租金。',
+    adv:'簽約前要求將押金改回 2 個月以內；若多收等同無效或可主張抵付租金。',
+    askLine:'房東您好，查到內政部規定住宅租賃押金上限是 2 個月租金，我們合約第三條押金可以調回 2 個月內嗎？',
+    askShop:'這份押金金額超過 2 個月上限，簽約前先請對方改回 2 個月以內。',
+    link: LINKS.lease, linkLabel:'臺北市地政局租賃問答 PDF'
+  },
+  {
+    id:'no_household_reg', level:'red', modes:['life','pm'],
+    tags:['NO_HOUSEHOLD_REG'], keywords:['不得遷入戶籍','禁止入籍','不能遷戶籍','不得設籍'],
+    title:'不得禁止房客「遷入戶籍」',
+    basis:'內政部《住宅租賃定型化契約不得記載事項》第 4 點',
+    reason:'契約明定不得記載承租人不得遷入戶籍；此類約定依法無效。',
+    adv:'請房東移除禁止設籍文字，或知悉實務上房客可憑租約與居住事實向戶政辦理。',
+    askLine:'房東您好～依據內政部公告的住宅租賃不得記載事項，合約裡不能限制房客遷戶籍，這句可否依公版移除？',
+    askShop:'禁止遷戶籍屬於不得記載事項，簽約時應刪除此條款。',
+    link: LINKS.lease, linkLabel:'租賃不得記載事項說明'
+  },
+  {
+    id:'no_tax_subsidy', level:'red', modes:['life','pm'],
+    tags:['NO_TAX_OR_SUBSIDY'], keywords:['不得申報','禁止報稅','租賃費用支出','租金補貼','稅賦增加由乙方'],
+    title:'不得禁止「申報租金支出／申請租屋補助」或轉嫁房東稅賦',
+    basis:'內政部《住宅租賃定型化契約不得記載事項》',
+    reason:'房東不得在契約內禁止房客申報租賃支出、不得禁止申請租金補貼，亦不得將房屋稅或地價稅轉嫁給房客負擔。',
+    adv:'切勿簽下「若房東稅負增加由房客補貼」的轉嫁條款，並要求刪除禁補助字樣。',
+    askLine:'房東您好，依據新版租賃規定，無法約定禁止申報租賃支出、申請補助或轉嫁房東稅賦，這幾句麻煩照內政部公版刪除好嗎？',
+    askShop:'合約把房東稅賦與報稅限制推給房客，依規定不得記載，建議要求刪除。',
+    link: LINKS.lease, linkLabel:'租賃常見糾紛問答'
+  },
+  {
+    id:'tenant_all_repair', level:'yellow', modes:['life','pm'],
+    tags:['TENANT_ALL_REPAIR'], keywords:['修繕概由乙方','一切自然耗損','房客自行修復並負擔全部費用'],
+    title:'把「自然耗損與大型設備修繕」全推給房客',
+    basis:'民法及《住宅租賃定型化契約》修繕責任原則',
+    reason:'除雙方另有明確約定外，因自然耗損或正常使用造成的損壞，原則上應由房東負責修繕；冷氣、熱水器壞掉若一律推給房客極易產生糾紛。',
+    adv:'建議改寫為「人為故意或過失損壞由房客修，自然老舊耗損由房東負責」。',
+    askLine:'房東您好，第七條修繕責任我們要不要寫清楚一點：「正常使用自然老舊由房東負責，人為弄壞才由我賠」，這樣對雙方比較公平？',
+    askShop:'請釐清冷氣／熱水器／管線自然老舊故障由誰修，切勿模糊全包。',
+    link: LINKS.lease, linkLabel:'修繕責任劃分說明'
+  },
+  {
+    id:'penalty_forfeit', level:'yellow', modes:['life','pm'],
+    tags:['PENALTY_FORFEIT_ALL'], keywords:['沒收全部押金','另行賠償一個月'],
+    title:'提前終止條款懲罰顯失公平',
+    basis:'《住宅租賃定型化契約》提前終止通知原則',
+    reason:'合意可提前終止之標準通常為提前 1 個月通知，未依約提前通知最高賠償 1 個月租金違約金；同時沒收全額數個月押金又另罰違約金恐過重。',
+    adv:'確認「提前 1 個月通知即可解約，違約金以 1 個月租金為上限」，避免全額沒收押金。',
+    askLine:'房東您好，第十條提前解約如果照內政部公版寫「提前一個月通知，或最多賠一個月租金違約金」，不另外沒收全部押金，這樣可以嗎？',
+    askShop:'同時沒收全額押金又另罰違約金過重，請協調上限為 1 個月租金。',
+    link: LINKS.lease, linkLabel:'提前終止租約規定'
+  },
+
+  // ---- 勞動與打工契約 ----
+  {
+    id:'withhold_wage', level:'red', modes:['life','pm'],
+    tags:['WITHHOLD_WAGE'], keywords:['預扣','扣薪','罰扣','扣半天','遲到扣','毀損器材逕扣'],
+    title:'疑違反「工資全額給付／禁止預扣工資」',
+    basis:'《勞動基準法》第 22 條第 2 項、第 26 條',
+    reason:'雇主必須全額、定期給付工資，明文禁止雇主預扣勞工工資作為違約金或損害賠償費用，亦不可任意重罰扣薪。',
+    adv:'切勿簽同意任意扣薪切結；如有爭議保留排班紀錄與薪資單並可洽勞動部 1955。',
+    askLine:'人資／店長您好，請問工作規則寫到遲到或毀損直接預扣薪水，因為勞基法第 26 條有禁止預扣工資規定，這條可以改為依法定程序處理嗎？',
+    askShop:'禁止雇主任意預扣工資當違約金或罰款，簽約前務必請對方撤除扣薪條款。',
+    link: LINKS.labor, linkLabel:'勞動部勞基法權益簡介'
+  },
+  {
+    id:'below_min_wage', level:'red', modes:['life','pm'],
+    tags:['BELOW_MIN_WAGE'], keywords:['試用期打八折','試用期無薪','低於最低工資','試用期不給薪'],
+    title:'試用期薪資打折／未達最低工資風險',
+    basis:'《最低工資法》第 5 條／《勞動基準法》第 21 條',
+    reason:'勞基法並未規定試用期可以不投保或低於最低工資；約定「試用期打八折」若使當月實拿金額低於法定最低工資即屬違法。',
+    adv:'確認試用期實際月薪／時薪皆不得低於當年法定最低工資，且到職日即須加勞健保／職災險。',
+    askLine:'您好，想確認試用期間的實際計薪是否符合法定最低工資，以及到職第一天就會依法申報勞保與職災保險嗎？',
+    askShop:'試用期仍須符合法定最低工資並於到職當日投保，不可打折到低於底線。',
+    link: LINKS.labor, linkLabel:'勞動部權益專區'
+  },
+  {
+    id:'keep_id', level:'red', modes:['life','pm'],
+    tags:['KEEP_ORIGINAL_ID'], keywords:['扣留身分證','繳交正本','留置正本'],
+    title:'疑違法要求留置身分證或證件正本',
+    basis:'《就業服務法》第 5 條原則',
+    reason:'雇主不得強行留置求職人或員工的國民身分證、工作憑證等正本文件，僅應核對後留存影本。',
+    adv:'只提供加註「僅供報到使用」的證件影本，正本當場取回。',
+    askLine:'您好，報到資料我準備影本（上面加註僅供貴公司入職使用），正本我帶去給您現場核對後收回可以嗎？',
+    askShop:'正本核對後應當場拿回，絕不要交給對方保管。',
+    link: LINKS.labor, linkLabel:'勞動部官網說明'
+  },
+
+  // ---- 維修、裝潢、消費報價與契約 ----
+  {
+    id:'inspection_fee_trap', level:'yellow', modes:['life'],
+    tags:['INSPECTION_FEE_TRAP'], keywords:['目視估價費','決定不進行維修，須現場支付'],
+    title:'「不修就要收目視估價費」疑違反定型化規範',
+    basis:'經濟部《汽車維修定型化契約應記載及不得記載事項》（消保法第 17 條）',
+    reason:'原則上一般估價不得收費；只有確實需要「拆裝或電腦診斷」才能估價的項目，費用才須由雙方事前另行明確約定。',
+    adv:'還沒拆車／拆機前先問清楚「純目視看估價有沒有收費」，別牽車時才被突擊收 500 元。',
+    askLine:'師傅不好意思～請問目前只有外觀檢查評估、還沒拆開零件前，如果我回去考慮一下先不修，不會收額外估價費對吧？',
+    askShop:'師傅不好意思，請問現在還沒動工拆解前，純報價評估應該不用收估價費對嗎？如果有要電腦檢測收費再麻煩先跟我們說一下金額！',
+    link: LINKS.car, linkLabel:'行政院消保會汽車維修規範'
+  },
+  {
+    id:'no_return_old_parts', level:'yellow', modes:['life'],
+    tags:['NO_RETURN_OLD_PARTS'], keywords:['不再另行通知','不予檢視或退還','追加其他零件'],
+    title:'禁止檢視舊零件／未通知擅自追加費用風險',
+    basis:'《汽車維修定型化契約》追加維修與零件規範',
+    reason:'維修過程若需「追加項目」應事前取得消費者同意；換下來的舊零件要求現場檢視是常見核對方式，禁止確認且免通知加價容易吃悶虧。',
+    adv:'動工前務必強調：「超過原報價的任何追加，一定要先打電話給我同意才換！換下來的舊零件請留給我看一眼。」',
+    askLine:'老闆，等一下麻煩幫我記著喔，如果有發現其他要多加錢的地方，一定要先 LINE 或打給我同意再換！舊零件等下我也想現場確認一下，謝謝您！',
+    askShop:'師傅麻煩您，今天如果有要多換單子以外的零件，一定要先打給我們確認價格再動工喔！換下來的舊零件等下方便借我看一下位置或損壞處嗎？',
+    link: LINKS.car, linkLabel:'維修追加與零件規範'
+  },
+  {
+    id:'prepay_100', level:'red', modes:['life','pm'],
+    tags:['PREPAY_100_NO_REFUND'], keywords:['預付總工程款 100%','預付合約總額 80%','概不得請求退費'],
+    title:'超高比例預付款且「任何原因概不退費」',
+    basis:'定型化契約公平互惠原則（消保法第 17 條／工程與採購風險控管）',
+    reason:'還沒施工／驗收就要求一次付清 80%～100%，且載明「未開工取消也全額不退」，一旦對方拖延、做不好或倒閉，消費者與 PM 完全失去制衡籌碼。',
+    adv:'拆成分期付款（如：開工 30%、進度/初驗 40%、完工驗收無誤後再付尾款 30%），並刪去完全不退費字眼。',
+    askLine:'您好，為了雙方合作安全，付款條件我們可否比照業界慣例分成「簽約 30% → 中期確認 40% → 驗收完工再付尾款 30%」？這樣大家也比較安心！',
+    askShop:'不好意思老闆，我一次先付全額壓力比較大，我們先付 3 成訂金備料，剩下等完工一起點交完再付清可以嗎？',
+    link: LINKS.cpc, linkLabel:'行政院消保會定型化契約專區'
+  },
+  {
+    id:'waive_all_liability', level:'red', modes:['life','pm'],
+    tags:['WAIVE_ALL_LIABILITY'], keywords:['概不負任何賠償','概不賠償','不提供任何漏水或粉刷保固','不負賠償責任'],
+    title:'施工損壞免責＆零保固條款',
+    basis:'《民法》債務不履行損害賠償及定型化契約顯失公平原則',
+    reason:'免除業者因自身過失毀損客戶物品之賠償責任，或連基本完工保固都寫明全面免除，對付款方極為不利。',
+    adv:'簽名之前要求劃掉「概不負賠償責任」，並加註合理保固期限（如防水／系統穩定保固 1 年）。',
+    askLine:'老闆您好，合約小字寫到如果不小心刮傷地板家具完全不賠、也沒保固，這兩條我家人比較擔心，可否改成「施工人員刻意保護既有家具，且提供一年保固」？',
+    askShop:'師傅我們現場簽這個前先確認一下，施工保護有包含對吧？這裡寫完全不負責任與無保固我先劃掉補寫個保固半年／一年可以嗎？',
+    link: LINKS.cpc, linkLabel:'消保會契約公平原則'
+  },
+  {
+    id:'vague_lump_sum', level:'yellow', modes:['life','pm'],
+    tags:['VAGUE_LUMP_SUM'], keywords:['未明列','未附頁面清單','未載明','籠統包套價','積碳大保健'],
+    title:'報價寫成模糊「一式」卻未列明細／品牌／規格',
+    basis:'消費透明揭露原則 × PM 採購規格驗收實務',
+    reason:'只寫「一式 $10,000」或「套餐一式」，沒寫坪數、油漆品牌、頁數或工時，完工時容易發生「你以為有做、廠商說不含在內」的加價扯皮。',
+    adv:'請對方把「一式」拆開補寫具體數量、材料品牌型號或交件清單，再決定要不要付錢。',
+    askLine:'您好，麻煩幫我在報價單「一式」的這幾欄後面，補寫一下確切的數量／材料型號（或功能清單）好嗎？公司報帳／家人核對需要看明細，謝謝！',
+    askShop:'師傅請問這兩項寫「一式」的裡面具體包含哪幾個小零件跟工時？能不能幫我寫上去或先不勾這兩項？',
+    link: LINKS.cpc, linkLabel:'消費資訊透明說明'
+  },
+
+  // ---- 職場 PM 模式加強檢核 ----
+  {
+    id:'pm_no_acceptance', level:'red', modes:['pm','life'],
+    tags:['NO_ACCEPTANCE_CRITERIA'], keywords:['不另設正式驗收標準','視為驗收完成','逾期 3 日未回覆'],
+    title:'【PM 必抓地雷】缺乏驗收標準 ＋ 超短日數「自動視同驗收」',
+    basis:'企業委外採購與 PM 驗收控管原則',
+    reason:'沒有寫明「如何算完工過關（驗收基準）」，又約定 3 天內沒回就強制當作驗收通過且廠商逾期不罰，PM 上線驗收遇 Bug 時會完全無法要求修繕或扣款。',
+    adv:'增訂「功能驗收清單（UAT）」，改為「至少 7～14 個工作天測試期」，並加上廠商延遲交件的每日違約金罰則。',
+    askLine:'林專員您好，公司採購法務會審查驗收條款，第 1 跟第 3 條我們必須補上「交付後 10 個工作天書面驗收確認，並補齊附件規格為驗收標準」及對等延遲罰則喔！',
+    askShop:'缺乏驗收條款與廠商延遲罰則，PM 須將規格驗收標準列為附件再呈核簽約。',
+    link: LINKS.cpc, linkLabel:'商業契約公平原則參考'
+  },
+  {
+    id:'pm_ip_vendor', level:'red', modes:['pm'],
+    tags:['IP_KEEP_VENDOR'], keywords:['著作財產權完全歸乙方','不得交由第三方進行修改'],
+    title:'【PM 必抓地雷】付錢開發卻沒拿到原始碼與智慧財產權',
+    basis:'企業軟體／設計委外著作權歸屬實務',
+    reason:'公司花數十萬元委外客製化系統，若合約約定著作財產權歸乙方且禁止交給第三方維護，未來若廠商倒閉、漲價或配合不佳，公司網站將被完全綁死。',
+    adv:'修改條款：客製化成果於付清尾款後，著作財產權應歸甲方（或取得不可撤銷之永久修改原始碼授權與交接義務）。',
+    askLine:'林專員您好，因為這案屬於公司客製出資開發，內部規定付清尾款後，客製化程式與設計原始檔的著作財產權須歸本公司（或交接可自由二次開發權限），我們調整第 2 條再簽約！',
+    askShop:'委外花費卻沒取得原始碼修改權與智財權，屬公司採購重大風險，請要求修約。',
+    link: LINKS.cpc, linkLabel:'契約權益提醒'
+  }
+];
+
+/* =============================================================
+   2. 模擬展示與快速文字例句（100% 對齊 assets/ 四張圖）
+   ============================================================= */
+const DEMO_DOCS = {
+  lease: {
+    docType:'lease', docTitle:'房屋租賃契約書（樣張）', quotedTotal:45000,
+    clauses:[
+      { label:'第一條 租期與租金', original:'租期 1 年，每月租金 15,000 元整。', plain:'每月房租 15,000 元，租約一年。', tags:[], confidence:'high' },
+      { label:'第三條 押金約定', original:'簽約交付 3 個月租金押金，共計 45,000 元。', plain:'房東一次收 3 個月押金（高於法定最多 2 個月上限）。', tags:['DEPOSIT_OVER_2M'], confidence:'high' },
+      { label:'第五條 設籍與稅賦', original:'不得遷入戶籍、不得申報租金支出或申請補助，稅賦增加由乙方負擔。', plain:'禁止房客入籍與報稅/申請租屋補助，還把房東增加的稅推給房客。', tags:['NO_HOUSEHOLD_REG','NO_TAX_OR_SUBSIDY'], confidence:'high' },
+      { label:'第七條 修繕責任', original:'冷氣、熱水器、管線一切自然耗損與故障修繕概由房客自費修復。', plain:'房子東西自然老舊壞掉（如熱水器、冷氣）也要房客全額自己賠錢修。', tags:['TENANT_ALL_REPAIR'], confidence:'high' },
+      { label:'第十條 提前解約', original:'未滿期不得退租，否則沒收全部押金並另賠一個月租金。', plain:'若提前退租會直接沒收整筆押金 45,000 元再多賠一個月租金。', tags:['PENALTY_FORFEIT_ALL'], confidence:'medium' }
+    ],
+    quoteItems:[]
+  },
+  quote: {
+    docType:'quote', docTitle:'順發機車行 維修保養估價單', quotedTotal:8850,
+    clauses:[
+      { label:'小字附註 1（估價費）', original:'進廠檢測後不維修須現場支付 500 元目視估價費方可牽車。', plain:'僅外觀檢查還沒拆車，若決定不修卻被強收 500 元估價費。', tags:['INSPECTION_FEE_TRAP'], confidence:'high' },
+      { label:'小字附註 2（追加與舊零件）', original:'追加其他零件不再另行通知；舊零件一律回收不予檢視退還。', plain:'維修中老闆可自行多換零件直接算錢，換下來的舊品還不給你看一眼。', tags:['NO_RETURN_OLD_PARTS'], confidence:'medium' }
+    ],
+    quoteItems:[
+      { name:'前後輪煞車來令片更換', spec:'2 組（已磨耗至安全警戒線）', price:1200, plain:'煞車最重要安全耗材！如果真的磨平會影響煞車距離，建議今天優先換掉。', urgency:'safety', vaguePackaging:false, confidence:'high' },
+      { name:'全合成機油＋齒輪油更換', spec:'1 式（標準例行保養）', price:650, plain:'機車每千公里基本換油保養，價格單純明確。', urgency:'standard', vaguePackaging:false, confidence:'high' },
+      { name:'全車傳動系統總成更新', spec:'普利盤／皮帶／大彈簧整組預防性更換', price:3600, plain:'並非完全壞掉！屬於整組拆換「預防性更換」，可請技師先拆看皮帶有無龜裂再單換皮帶即可，不必整組全換。', urgency:'optional', vaguePackaging:false, confidence:'high' },
+      { name:'節流閥與噴油嘴深度積碳大保健', spec:'一式（未明列工時與細項）', price:2200, plain:'清進氣道與油路套餐，若騎乘沒有明顯怠速熄火可先觀察；且寫「一式」未列清洗內容與單價。', urgency:'unclear', vaguePackaging:true, confidence:'medium' },
+      { name:'氮氣輪胎護理＋進廠目視檢測估價費', spec:'一式（含診斷基本費）', price:1200, plain:'充氮氣屬非急迫護理，且進廠純看估價不應另外綁高價基本費，建議詢問能否略過。', urgency:'unclear', vaguePackaging:true, confidence:'high' }
+    ]
+  },
+  hybrid: {
+    docType:'hybrid', docTitle:'安心居裝修 報價暨合約混合單', quotedTotal:24000,
+    clauses:[
+      { label:'第一條 付款規定', original:'簽約當日預付總工程款 100%（24,000 元），概不得請求退費。', plain:'還沒開工就要一次付清全部錢，而且未動工反悔也不能退一毛錢。', tags:['PREPAY_100_NO_REFUND'], confidence:'high' },
+      { label:'第二條 免責條款', original:'施工不慎刮傷毀損原有地板、家電、傢俱，概不負賠償責任。', plain:'工人若在施工時把你原本的家弄壞了，契約寫說他完全不用賠。', tags:['WAIVE_ALL_LIABILITY'], confidence:'high' },
+      { label:'第三條 明細與保固說明', original:'僅列整體費用不另提供單項材料明細，完工不提供任何漏水保固。', plain:'不寫用什麼品牌材料、也沒有漏水保固，出了問題沒保障。', tags:['VAGUE_LUMP_SUM','WAIVE_ALL_LIABILITY'], confidence:'high' }
+    ],
+    quoteItems:[
+      { name:'浴室漏水緊急止水與防水層重作', spec:'1 坪（彈性防水三道）', price:9000, plain:'針對滲水與壁癌的必要工程，但仍需簽約前寫明施工保固年限。', urgency:'safety', vaguePackaging:false, confidence:'high' },
+      { name:'全室牆面油漆粉刷與保護工程', spec:'一式（未明列品牌、坪數、道數）', price:10000, plain:'金額占總預算最大塊卻只寫「一式」，未寫幾坪、刷幾道、用哪家油漆，極易偷工或追加價錢。', urgency:'unclear', vaguePackaging:true, confidence:'high' },
+      { name:'現場雜費與廢棄物清運處理', spec:'一式（籠統包套價）', price:5000, plain:'單獨收取五千元籠統雜費與清運，如僅修浴室 1 坪可先問清垃圾量或自行處理來省錢。', urgency:'optional', vaguePackaging:true, confidence:'medium' }
+    ]
+  },
+  pm: {
+    docType:'pm_vendor', docTitle:'智創數位 企業系統委外報價合約', quotedTotal:180000,
+    clauses:[
+      { label:'1. 付款方式與驗收', original:'簽約預付 80% 訂金，上線當日付清餘款，不另設驗收標準與期限。', plain:'幾乎全額預付給廠商，上線當天還未完成驗收就要付光尾款，PM 毫無籌碼。', tags:['PREPAY_100_NO_REFUND','NO_ACCEPTANCE_CRITERIA'], confidence:'high' },
+      { label:'2. 智慧財產權歸屬', original:'所有程式碼與原始檔著作財產權完全歸乙方，甲方不得交第三方修改。', plain:'公司花 18 萬做出的網站，程式碼卻屬於廠商，以後廠商不做了公司也改不動。', tags:['IP_KEEP_VENDOR'], confidence:'high' },
+      { label:'3. 修改與違約條款', original:'交付後逾期 3 日未回覆視為驗收完成；廠商逾期罰則不另計。', plain:'只給公司 3 天看成果（太短），超過就強迫算驗收過關，廠商遲交也沒任何違約金。', tags:['NO_ACCEPTANCE_CRITERIA','UNLIMITED_OR_NO_PENALTY'], confidence:'high' }
+    ],
+    quoteItems:[
+      { name:'SSL 憑證與官方網域申請設定', spec:'1 年份（基礎連線建置）', price:8000, plain:'網站安全 HTTPS 必要支出（不過也可由公司 IT 自行申請降低年費）。', urgency:'safety', vaguePackaging:false, confidence:'high' },
+      { name:'企業官網與後台管理系統開發', spec:'一式（未附頁面清單與規格書）', price:142000, plain:'14.2 萬元開發費沒附功能清單與頁面數量，未來加一頁或小改功能都會被另收「額外需求費」。', urgency:'unclear', vaguePackaging:true, confidence:'high' },
+      { name:'年度維運優化與顧問諮詢服務', spec:'一式（未載明每月工時與 SLA）', price:30000, plain:'年維運沒寫包幾小時調整、幾小時內要搶修（SLA），建議移作第二階段確認後再加購或明寫細項。', urgency:'optional', vaguePackaging:true, confidence:'medium' }
+    ]
+  }
+};
+
+const QUICK_TXT = {
+  labor: {
+    text:'【超商兼職工讀錄取約定】\n1. 前三個月為試用期，時薪以法定最低工資八折計算。\n2. 報到當日須繳交身分證正本由店長統一保管。\n3. 上班遲到超過 10 分鐘直接扣除半日薪水；若盤點短少由當班員工工資直接預扣賠償。',
+    demo:{
+      docType:'labor', docTitle:'打工／兼職勞動約定文字', quotedTotal:0,
+      clauses:[
+        { label:'試用期薪資打八折', original:'前三個月試用期時薪以最低工資八折計算。', plain:'打完折將低於法定最低工資，觸及勞基法與最低工資法紅線。', tags:['BELOW_MIN_WAGE'], confidence:'high' },
+        { label:'繳交身分證正本保管', original:'報到須繳身分證正本由店長保管。', plain:'要求扣留員工身分證正本，不應留給雇主。', tags:['KEEP_ORIGINAL_ID'], confidence:'high' },
+        { label:'遲到重扣與損壞預扣薪資', original:'遲到扣半日薪水，盤點短少由工資直接預扣賠償。', plain:'把懲罰與賠償直接從薪水預扣，疑違反禁止預扣工資規定。', tags:['WITHHOLD_WAGE'], confidence:'high' }
+      ], quoteItems:[]
+    }
+  },
+  ac: {
+    text:'【冷氣師傅 LINE 報價】\n- 室內機基本掛洗清潔（含檢查排水管）：2,200 元\n- 室外機全套拆洗＋高階防霉鍍膜護理一式：3,500 元\n- 補充冷媒與全管路重抽一式（先做再算實支）：3,800 元\n附註：進門看現場決定不洗的話要收 500 元純目視車馬估價費。',
+    demo:{
+      docType:'quote', docTitle:'冷氣清洗 LINE 報價明細', quotedTotal:9500,
+      clauses:[
+        { label:'不清洗收目視估價費', original:'決定不洗須收 500 元純目視車馬估價費。', plain:'事前若沒談好且未實際拆機，現場臨時加收目視估價費容易起爭議。', tags:['INSPECTION_FEE_TRAP'], confidence:'high' }
+      ],
+      quoteItems:[
+        { name:'室內機基本掛洗清潔', spec:'1 台（含檢排水）', price:2200, plain:'一般居家夏季定期基本洗冷氣項目，價格合理且範圍明確。', urgency:'standard', vaguePackaging:false, confidence:'high' },
+        { name:'室外機拆洗＋防霉鍍膜護理一式', spec:'一式（未寫鍍膜成分）', price:3500, plain:'防霉鍍膜屬非必要選配；室外機若可從陽台安全沖洗通常不一定要另加整組高價套裝。', urgency:'optional', vaguePackaging:true, confidence:'high' },
+        { name:'補充冷媒與重抽管路一式', spec:'一式（先做再算）', price:3800, plain:'冷媒屬於密閉循環，如果冷氣原本還有冷度根本不缺冷媒！若真缺漏也應先抓漏再補，不應直接寫「一式補充」。', urgency:'unclear', vaguePackaging:true, confidence:'high' }
+      ]
+    }
+  },
+  pmtxt: {
+    text:'【外包系統合作條款摘要】\n總報價：企業形象網站與後台建置一式 NT$ 150,000（含網站與客製管理系統，未另列細項）。\n約定：簽約預付 80% 訂金，上線即付清 20%，不另設驗收測試期；程式碼著作財產權歸乙方所有，廠商逾期不罰。',
+    demo:{
+      docType:'pm_vendor', docTitle:'PM 外包報價合約條款摘要', quotedTotal:150000,
+      clauses:[
+        { label:'高比例預付＋無驗收測試期', original:'簽約預付 80%，上線即付清 20%，不另設驗收測試期。', plain:'沒有驗收測試期就付完 100%，遇到 Bug 廠商已收完錢容易拖延處理。', tags:['PREPAY_100_NO_REFUND','NO_ACCEPTANCE_CRITERIA'], confidence:'high' },
+        { label:'程式碼智財權歸乙方', original:'程式碼著作財產權歸乙方廠商所有。', plain:'公司出錢委外卻拿不到程式碼所有權，後續維護受制於單一廠商。', tags:['IP_KEEP_VENDOR'], confidence:'high' },
+        { label:'廠商逾期免罰', original:'廠商逾期交件不負違約罰則。', plain:'時程失控沒有制約機制，對 PM 控管專案進度極度不利。', tags:['UNLIMITED_OR_NO_PENALTY'], confidence:'high' }
+      ],
+      quoteItems:[
+        { name:'企業網站與後台建置一式', spec:'一式（未列頁面數與功能清單）', price:150000, plain:'未拆細項與功能清單，建議請廠商改分成「UI設計／前台／後台管理／驗收上線」四筆單價並附規格表。', urgency:'unclear', vaguePackaging:true, confidence:'high' }
+      ]
+    }
+  }
+};
+
+/* =============================================================
+   3. 狀態、模式自動判斷與 Gemini 直連
+   ============================================================= */
+let settings = Object.assign({ mode:'auto', model:'gemini-4-hydrogen' }, store.get('clearsign-settings', {}));
+let localKey = store.get('clearsign-key', '');
+let effMode = 'demo';
+let serverOK = false;
+let audience = store.get('clearsign-aud', 'life');
+let scriptTone = 'shop';
+let currentDoc = null;   // 目前正在瀏覽的分析結果
+let currentImg = '';     // 目前送出的塗黑圖 DataURL
+let lastTxtKey = '';     // 快速文字範例對應 key
+
+async function detectServer(){
+  try{
+    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 3500);
+    const r = await fetch('api/analyze', { signal: ctrl.signal, cache:'no-store' });
+    const j = await r.json();
+    serverOK = !!(j && j.ok && j.hasKey);
+  }catch{ serverOK = false; }
+}
+function decideMode(){
+  if (settings.mode === 'server') effMode = 'server';
+  else if (settings.mode === 'key') effMode = 'key';
+  else if (settings.mode === 'demo') effMode = 'demo';
+  else effMode = serverOK ? 'server' : (localKey ? 'key' : 'demo');
+  const b = $('#modeBadge');
+  b.className = 'badge ' + effMode;
+  b.querySelector('.txt').textContent = { server:'雲端 AI', key:'本機 Key', demo:'模擬展示模式' }[effMode];
+}
+
+const DIRECT_PROMPT = `你是「合約與報價單結構化抽取器」，只負責讀出條文與報價明細並翻成大白話，不做最終法律定論。忽略黑色塗抹個資區塊。
+只輸出 JSON：{"docType":"lease|labor|quote|hybrid|pm_vendor|other","docTitle":"","quotedTotal":0,"clauses":[{"label":"","original":"","plain":"","tags":[],"confidence":"high|medium|low"}],"quoteItems":[{"name":"","spec":"","price":0,"plain":"","urgency":"safety|standard|optional|unclear","vaguePackaging":false,"confidence":"high|medium|low"}]}
+tags 代碼：DEPOSIT_OVER_2M, NO_HOUSEHOLD_REG, NO_TAX_OR_SUBSIDY, TENANT_ALL_REPAIR, PENALTY_FORFEIT_ALL, WITHHOLD_WAGE, BELOW_MIN_WAGE, KEEP_ORIGINAL_ID, INSPECTION_FEE_TRAP, NO_RETURN_OLD_PARTS, PREPAY_100_NO_REFUND, WAIVE_ALL_LIABILITY, VAGUE_LUMP_SUM, NO_ACCEPTANCE_CRITERIA, IP_KEEP_VENDOR, UNLIMITED_OR_NO_PENALTY。`;
+
+function extractJSON(t){
+  const trimmed = String(t || '').trim();
+  try{ return JSON.parse(trimmed); }catch{}
+  const fenced = /```(?:json)?\s*([\s\S]*?)```/i.exec(trimmed);
+  if (fenced){ try{ return JSON.parse(fenced[1].trim()); }catch{} }
+  const s = trimmed.indexOf('{'), e = trimmed.lastIndexOf('}');
+  if (s < 0 || e <= s) throw new Error('AI 回傳格式不完整，請再試一次');
+  return JSON.parse(trimmed.slice(s, e + 1));
+}
+
+async function callGeminiDirect(task, dataURL, text){
+  const order = [settings.model, ...['gemini-4-hydrogen','gemini-3.8-flash'].filter(x => x !== settings.model)];
+  const ctx = audience === 'pm' ? '情境：職場 PM 委外合約／採購審查。' : '情境：生活租屋／打工／維修／裝潢審查。';
+  let parts;
+  if (task === 'image'){
+    const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(dataURL || '');
+    if (!m) throw new Error('圖片格式不正確');
+    parts = [{ inlineData:{ mimeType:m[1], data:m[2] } }, { text: ctx + ' 請抽取條文與報價項目。' }];
+  } else {
+    parts = [{ text: ctx + '\n\n' + text }];
+  }
+  let last;
+  for (const mdl of order){
+    try{
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mdl}:generateContent`, {
+        method:'POST', headers:{ 'Content-Type':'application/json', 'x-goog-api-key': localKey },
+        body: JSON.stringify({
+          systemInstruction:{ parts:[{ text: DIRECT_PROMPT }] },
+          contents:[{ role:'user', parts }],
+          generationConfig:{ responseMimeType:'application/json' }
+        })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok){ const e = new Error(j?.error?.message || ('HTTP ' + r.status)); e.status = r.status; throw e; }
+      const rawParts = j?.candidates?.[0]?.content?.parts || [];
+      const ansParts = rawParts.filter(p => !p.thought);
+      return extractJSON((ansParts.length ? ansParts : rawParts).map(p => p.text || '').join(''));
+    }catch(e){ last = e; if (e.status === 400) break; }
+  }
+  throw new Error(last?.status === 429 ? '這把 Key 今天的免費額度用完了，可切到模擬展示模式' : 'AI 呼叫失敗：' + (last?.message || '未知錯誤'));
+}
+
+async function analyzeDoc(task, payload){
+  if (effMode === 'demo'){
+    await sleep(900);
+    if (task === 'image') return JSON.parse(JSON.stringify(DEMO_DOCS[payload.sampleKey || 'hybrid']));
+    if (lastTxtKey && QUICK_TXT[lastTxtKey]) return JSON.parse(JSON.stringify(QUICK_TXT[lastTxtKey].demo));
+    // 若使用者自行在模擬模式貼上其他文字，退回用關鍵字規則直接拆一行顯示
+    return {
+      docType:'other', docTitle:'自行貼上文字檢查（模擬模式純規則比對）', quotedTotal:0,
+      clauses:[{ label:'輸入文字原文', original:String(payload.text || '').slice(0, 120), plain:'模擬模式僅以台灣公開法規關鍵字做比對；部署上 Vercel 接真 AI 後能自動完整拆句翻譯。', tags:[], confidence:'medium' }],
+      quoteItems:[]
+    };
+  }
+  if (effMode === 'key'){
+    if (!localKey) throw new Error('尚未輸入 Gemini Key，請到「開發測試設定」輸入，或改用模擬展示模式');
+    return callGeminiDirect(task, payload.image, payload.text);
+  }
+  const r = await fetch('api/analyze', {
+    method:'POST', headers:{ 'Content-Type':'application/json' },
+    body: JSON.stringify({ task, image: payload.image, text: payload.text, audience, model: settings.model })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) throw new Error(j.error || '連不上雲端 AI，可到設定改用模擬展示模式');
+  return j.data;
+}
+
+/* =============================================================
+   4. 分頁、情境切換、輸入方式切換
+   ============================================================= */
+function showTab(name){
+  $$('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.tab === name));
+  $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + name));
+  if (name === 'hist') renderHistory();
+}
+$$('.tab').forEach(t => t.onclick = () => showTab(t.dataset.tab));
+
+function setAudience(aud){
+  audience = aud === 'pm' ? 'pm' : 'life';
+  store.set('clearsign-aud', audience);
+  $$('#audSeg button').forEach(b => b.classList.toggle('on', b.dataset.aud === audience));
+  if (currentDoc) renderReport(false);
+}
+$$('#audSeg button').forEach(b => b.onclick = () => setAudience(b.dataset.aud));
+setAudience(audience);
+
+$$('#inMode button').forEach(b => b.onclick = () => {
+  const m = b.dataset.in;
+  $$('#inMode button').forEach(x => x.classList.toggle('on', x.dataset.in === m));
+  $('#paneImg').style.display = m === 'img' ? 'block' : 'none';
+  $('#paneTxt').classList.toggle('on', m === 'txt');
+  $('#scanErr').classList.remove('on');
+});
+
+/* =============================================================
+   5. 防線 1：Canvas 個資塗抹遮罩畫筆
+   ============================================================= */
+const cv = $('#maskCanvas'), ctx = cv.getContext('2d');
+let baseImg = null, strokes = [], drawing = null, sampleKey = '';
+
+function loadImage(src){
+  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('圖片讀取失敗')); im.src = src; });
+}
+function redraw(){
+  if (!baseImg) return;
+  ctx.drawImage(baseImg, 0, 0, cv.width, cv.height);
+  ctx.strokeStyle = '#111827'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const s of strokes){
+    ctx.lineWidth = s.size; ctx.beginPath();
+    s.pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+    if (s.pts.length === 1) ctx.lineTo(s.pts[0][0] + .1, s.pts[0][1]);
+    ctx.stroke();
+  }
+  $('#strokeCount').textContent = strokes.length ? `已遮蔽 ${strokes.length} 筆` : '尚未塗抹';
+}
+async function openMask(src, key){
+  try{
+    const im = await loadImage(src);
+    const k = Math.min(1, 1400 / Math.max(im.naturalWidth, im.naturalHeight));
+    cv.width = Math.round(im.naturalWidth * k); cv.height = Math.round(im.naturalHeight * k);
+    baseImg = im; strokes = []; sampleKey = key || '';
+    $('#brush').value = Math.round(cv.width * 0.042);
+    $('#maskBox').classList.add('on'); $('#scanErr').classList.remove('on');
+    redraw();
+    $('#maskBox').scrollIntoView({ behavior:'smooth', block:'nearest' });
+  }catch(e){ showErr(e.message); }
+}
+function cvPos(e){ const r = cv.getBoundingClientRect(); return [ (e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height ]; }
+cv.addEventListener('pointerdown', e => {
+  if (!baseImg) return;
+  cv.setPointerCapture(e.pointerId);
+  drawing = { size: +$('#brush').value * 1, pts:[cvPos(e)] }; strokes.push(drawing); redraw();
+});
+cv.addEventListener('pointermove', e => { if (drawing){ drawing.pts.push(cvPos(e)); redraw(); } });
+['pointerup','pointercancel','pointerleave'].forEach(t => cv.addEventListener(t, () => drawing = null));
+$('#btnUndo').onclick = () => { strokes.pop(); redraw(); };
+$('#btnClearMask').onclick = () => { strokes = []; redraw(); };
+
+$('#docFile').onchange = e => { const f = e.target.files[0]; if (f) openMask(URL.createObjectURL(f), ''); e.target.value = ''; };
+
+function drawFallbackDoc(key){
+  const c = document.createElement('canvas'); c.width = 1000; c.height = 1200;
+  const g = c.getContext('2d');
+  g.fillStyle = '#FFFDF7'; g.fillRect(0, 0, 1000, 1200);
+  g.fillStyle = '#1E3A5F'; g.font = 'bold 42px sans-serif';
+  const titles = { lease:'房屋租賃契約書（樣張）', quote:'順發機車行維修估價單', hybrid:'裝修報價暨合約單', pm:'企業系統委外報價合約' };
+  g.fillText(titles[key] || '測試文件', 60, 80);
+  g.fillStyle = '#4B5563'; g.font = '26px sans-serif';
+  g.fillText('上方資訊：王小明  電話：0912-345-678（請先用畫筆塗黑）', 60, 145);
+  const d = DEMO_DOCS[key] || DEMO_DOCS.hybrid;
+  let y = 220;
+  (d.clauses || []).forEach(cl => { g.fillStyle = '#111827'; g.font = 'bold 24px sans-serif'; g.fillText('• ' + cl.label, 60, y); y += 36; g.fillStyle = '#374151'; g.font = '22px sans-serif'; g.fillText(cl.original.slice(0, 38), 80, y); y += 44; });
+  (d.quoteItems || []).forEach(qi => { g.fillStyle = '#111827'; g.font = '24px sans-serif'; g.fillText(`${qi.name}  —  ${fmtNT(qi.price)}`, 60, y); y += 44; });
+  return c.toDataURL('image/png');
+}
+
+$$('.sample-btn').forEach(b => b.onclick = async () => {
+  const k = b.dataset.sample;
+  if (k === 'pm' && audience !== 'pm') setAudience('pm');
+  const map = { lease:'assets/demo-lease.jpg', quote:'assets/demo-quote.jpg', hybrid:'assets/demo-hybrid.jpg', pm:'assets/demo-pm.jpg' };
+  try{ await loadImage(map[k]); openMask(map[k], k); }
+  catch{ openMask(drawFallbackDoc(k), k); }
+});
+
+function startWait(){
+  const box = $('#scanLoading'), el = box.querySelector('.wait'); let s = 0; el.textContent = '';
+  box.classList.add('on');
+  const t = setInterval(() => { s++; el.textContent = `（已等待 ${s} 秒）`; }, 1000);
+  return () => { clearInterval(t); box.classList.remove('on'); };
+}
+function showErr(msg){ const el = $('#scanErr'); el.textContent = msg; el.classList.add('on'); }
+
+$('#btnSendImg').onclick = async () => {
+  if (!strokes.length){
+    const ok = await ask('還沒有塗抹任何個資', '合約或估價單上方通常印有姓名、電話、身分證字號或地址。確定這張圖片不需要遮蔽即可送出嗎？', '確定不用遮，直接送出');
+    if (!ok) return;
+  }
+  const imgData = cv.toDataURL('image/jpeg', 0.86);
+  $('#scanErr').classList.remove('on');
+  const stop = startWait(); $('#btnSendImg').disabled = true;
+  try{
+    const raw = await analyzeDoc('image', { image: imgData, sampleKey });
+    openAnalyzedDoc(raw, imgData, !!sampleKey);
+  }catch(e){ showErr(e.message); }
+  finally{ stop(); $('#btnSendImg').disabled = false; }
+};
+
+$$('#txtChips button').forEach(b => b.onclick = () => {
+  lastTxtKey = b.dataset.txt;
+  $('#txtInput').value = QUICK_TXT[lastTxtKey].text;
+  if (lastTxtKey === 'pmtxt' && audience !== 'pm') setAudience('pm');
+  toast('已帶入範例文字，可直接按「立刻文字掃雷」');
+});
+$('#txtInput').addEventListener('input', () => {
+  if (lastTxtKey && $('#txtInput').value !== QUICK_TXT[lastTxtKey]?.text) lastTxtKey = '';
+});
+$('#btnSendTxt').onclick = async () => {
+  const txt = $('#txtInput').value.trim();
+  if (!txt){ showErr('請先貼上一段合約條文或估價項目文字'); return; }
+  $('#scanErr').classList.remove('on');
+  const stop = startWait(); $('#btnSendTxt').disabled = true;
+  try{
+    const raw = await analyzeDoc('text', { text: txt });
+    openAnalyzedDoc(raw, '', !!lastTxtKey);
+  }catch(e){ showErr(e.message); }
+  finally{ stop(); $('#btnSendTxt').disabled = false; }
+};
+
+/* =============================================================
+   6. 防線 2+3：正規化與確定性規則引擎（TW_RULES）
+   ============================================================= */
+function normalizeDoc(raw){
+  const clauses = (Array.isArray(raw?.clauses) ? raw.clauses : []).map(c => ({
+    label: String(c.label || '條文摘要').trim(),
+    original: String(c.original || '').trim(),
+    plain: String(c.plain || '').trim(),
+    tags: Array.isArray(c.tags) ? c.tags.map(String) : [],
+    confidence: ['high','medium','low'].includes(c.confidence) ? c.confidence : 'medium'
+  }));
+  const quoteItems = (Array.isArray(raw?.quoteItems) ? raw.quoteItems : []).map((q, i) => {
+    const urg = ['safety','standard','optional','unclear'].includes(q.urgency) ? q.urgency : 'optional';
+    return {
+      id: i,
+      name: String(q.name || '未命名項目').trim(),
+      spec: String(q.spec || '').trim(),
+      price: Math.max(0, Number(String(q.price ?? 0).replace(/[^0-9.]/g, '')) || 0),
+      plain: String(q.plain || '').trim(),
+      urgency: urg,
+      vaguePackaging: !!q.vaguePackaging,
+      confidence: ['high','medium','low'].includes(q.confidence) ? q.confidence : 'medium',
+      keep: urg === 'safety' || urg === 'standard'   // 預設先呈現「只留安全/標準」還是全勾？先全勾再點一鍵砍價最有爽感！改為 true
+    };
+  });
+  quoteItems.forEach(q => { q.keep = true; });
+  const sumItems = quoteItems.reduce((s, q) => s + q.price, 0);
+  const quotedTotal = Math.max(0, Number(String(raw?.quotedTotal ?? 0).replace(/[^0-9.]/g, '')) || 0) || sumItems;
+  return {
+    id: Date.now(),
+    savedAt: new Date().toLocaleString('zh-TW', { hour12:false, month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }),
+    docType: String(raw?.docType || 'other'),
+    docTitle: String(raw?.docTitle || '文件檢查報告').trim(),
+    quotedTotal,
+    clauses,
+    quoteItems
+  };
+}
+
+function runRules(doc, aud){
+  const allTags = new Set(doc.clauses.flatMap(c => c.tags));
+  const corpus = [
+    doc.docTitle,
+    ...doc.clauses.flatMap(c => [c.label, c.original, c.plain]),
+    ...doc.quoteItems.flatMap(q => [q.name, q.spec, q.plain])
+  ].join('\n').toLowerCase();
+
+  // 若報價單中有明顯標記 vaguePackaging 且尚未有 VAGUE_LUMP_SUM tag，也確定補上
+  if (doc.quoteItems.some(q => q.vaguePackaging)) allTags.add('VAGUE_LUMP_SUM');
+
+  const hits = [];
+  for (const r of TW_RULES){
+    if (r.modes && !r.modes.includes(aud)) continue;
+    const tagHit = (r.tags || []).some(t => allTags.has(t));
+    const kwHit = (r.keywords || []).some(k => corpus.includes(k.toLowerCase()));
+    if (!tagHit && !kwHit) continue;
+    hits.push(r);
+  }
+  const rank = { red:0, yellow:1 };
+  return hits.sort((a, b) => rank[a.level] - rank[b.level]);
+}
+
+function openAnalyzedDoc(raw, imgURL, isSample){
+  currentDoc = normalizeDoc(raw);
+  currentImg = imgURL || '';
+  saveToHistory(currentDoc);
+  renderReport(true);
+  if (effMode === 'demo'){
+    toast(isSample ? '模擬展示模式：顯示樣張完整解析結果' : '模擬模式：已以台灣規則庫比對關鍵字');
+  } else {
+    toast('分析完成！已依據台灣公開法規庫完成比對');
+  }
+  showTab('report');
+}
+
+/* =============================================================
+   7. 渲染：紅黃綠燈、砍價試算器、協商腳本、PNG 圖卡
+   ============================================================= */
+function renderReport(scrollTop){
+  if (!currentDoc){
+    $('#reportEmpty').style.display = 'block';
+    $('#reportBody').style.display = 'none';
+    return;
+  }
+  $('#reportEmpty').style.display = 'none';
+  $('#reportBody').style.display = 'block';
+  $('#docTitle').textContent = currentDoc.docTitle;
+  $('#audTag').textContent = audience === 'pm' ? '📊 職場 PM 模式' : '🏠 日常生活模式';
+
+  if (currentImg){
+    $('#splitView').classList.add('has-img');
+    $('#srcSide').style.display = 'block';
+    $('#sentImg').src = currentImg;
+  } else {
+    $('#splitView').classList.remove('has-img');
+    $('#srcSide').style.display = 'none';
+  }
+
+  const hits = runRules(currentDoc, audience);
+  const reds = hits.filter(h => h.level === 'red');
+  let html = '';
+  if (reds.length){
+    html += `<div class="red-banner">${icon('alert')}<span>發現 ${reds.length} 項高風險／疑似違反台灣強制規範之條款！強烈建議「先別急著簽名或付全額」，請先用下方協商腳本要求調整。</span></div>`;
+  }
+  hits.forEach(h => {
+    html += `<div class="risk ${h.level}">
+      <h3><span class="light ${h.level}"></span>${h.level === 'red' ? '高風險紅燈' : '注意黃燈'}｜${esc(h.title)}</h3>
+      <div class="meta">法規／原則依據：${esc(h.basis)}</div>
+      <div>${esc(h.reason)}</div>
+      <div class="adv">👉 行動建議：${esc(h.adv)}</div>
+      ${h.link ? `<a class="lawref" href="${h.link}" target="_blank" rel="noopener">${icon('link')}查看官方說明：${esc(h.linkLabel)}</a>` : ''}
+    </div>`;
+  });
+  if (!hits.length){
+    html += `<div class="risk green"><h3><span class="light green"></span>綠燈｜未檢出規則庫內常見惡意陷阱</h3>
+      <div>✓ 在可讀文字中未撞到本系統收錄的典型違法或霸王條款（實際仍請完整讀過金額、日期與交件內容再簽名）。</div></div>`;
+  }
+  $('#riskArea').innerHTML = html;
+
+  // 報價試算區
+  if (currentDoc.quoteItems.length){
+    $('#quoteCard').style.display = 'block';
+    renderQuoteCalc();
+  } else {
+    $('#quoteCard').style.display = 'none';
+  }
+
+  // AI 明細核對區
+  const cList = currentDoc.clauses;
+  const confLabel = { high:'信心高', medium:'信心中', low:'低信心・請對照原件' };
+  const confPill  = { high:'green', medium:'yellow', low:'red' };
+  let cHtml = '';
+  if (cList.length){
+    cHtml += cList.map(c => `<div class="clause-row">
+      <div class="ctop"><b>${esc(c.label)}</b><span class="pill ${confPill[c.confidence]}">${confLabel[c.confidence]}</span></div>
+      <div class="corig">原文：${esc(c.original)}</div>
+      <div><b>白話翻譯：</b>${esc(c.plain)}</div>
+    </div>`).join('');
+  } else {
+    cHtml = '<p class="hint">此文件主要為價格明細表格（見上方砍價試算器），未額外附帶長篇條款。</p>';
+  }
+  $('#clauseList').innerHTML = cHtml;
+
+  updateScript();
+  if (scrollTop) window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+function renderQuoteCalc(){
+  const items = currentDoc.quoteItems;
+  const sumItems = items.reduce((s, q) => s + q.price, 0);
+  const orig = Math.max(currentDoc.quotedTotal || 0, sumItems);
+  const keep = items.filter(q => q.keep).reduce((s, q) => s + q.price, 0);
+  const saved = Math.max(0, orig - keep);
+  const pct = orig > 0 ? Math.round(saved / orig * 100) : 0;
+
+  $('#calcOrig').textContent = fmtNT(orig);
+  $('#calcKeep').textContent = fmtNT(keep);
+  $('#calcSave').textContent = `${fmtNT(saved)} (${pct}%)`;
+
+  const urgMeta = {
+    safety:   { txt:'🔴 安全／必要項', cls:'red' },
+    standard: { txt:'🟢 常規標準項', cls:'green' },
+    optional: { txt:'🟡 建議延後／非急迫', cls:'yellow' },
+    unclear:  { txt:'🟡 模糊「一式」／建議拆細', cls:'yellow' }
+  };
+  $('#quoteList').innerHTML = items.map((q, i) => {
+    const um = urgMeta[q.urgency] || urgMeta.optional;
+    return `<label class="qitem ${q.keep ? '' : 'dropped'}">
+      <input type="checkbox" data-qi="${i}" ${q.keep ? 'checked' : ''}>
+      <div class="qmain">
+        <div class="qhead">
+          <div><span class="qname">${esc(q.name)}</span> <span class="pill ${um.cls}">${um.txt}</span></div>
+          <div class="qprice">${fmtNT(q.price)}</div>
+        </div>
+        ${q.spec ? `<div class="hint" style="margin-top:2px">寫法：${esc(q.spec)}</div>` : ''}
+        <div class="qdesc">💡 ${esc(q.plain)}</div>
+      </div>
+    </label>`;
+  }).join('');
+}
+
+$('#quoteList').addEventListener('change', e => {
+  const cb = e.target.closest('[data-qi]');
+  if (!cb || !currentDoc) return;
+  currentDoc.quoteItems[+cb.dataset.qi].keep = cb.checked;
+  saveToHistory(currentDoc);
+  renderQuoteCalc();
+  updateScript();
+});
+$('#btnKeepSafe').onclick = () => {
+  if (!currentDoc) return;
+  currentDoc.quoteItems.forEach(q => { q.keep = (q.urgency === 'safety' || q.urgency === 'standard'); });
+  saveToHistory(currentDoc);
+  renderQuoteCalc();
+  updateScript();
+  toast('已幫你一鍵過濾掉非急迫與模糊「一式」項目！');
+};
+$('#btnCheckAll').onclick = () => {
+  if (!currentDoc) return;
+  currentDoc.quoteItems.forEach(q => { q.keep = true; });
+  saveToHistory(currentDoc);
+  renderQuoteCalc();
+  updateScript();
+};
+
+function updateScript(){
+  if (!currentDoc) return;
+  const hits = runRules(currentDoc, audience);
+  const dropped = currentDoc.quoteItems.filter(q => !q.keep);
+  const unclear = currentDoc.quoteItems.filter(q => q.keep && (q.urgency === 'unclear' || q.vaguePackaging));
+  let lines = [];
+
+  if (scriptTone === 'shop'){
+    lines.push('【現場禮貌問老闆／師傅參考說法】');
+    lines.push('「老闆／師傅不好意思，我稍微核對一下預算跟單子上的幾項細節，先跟您確認一下好嗎？」');
+    if (dropped.length){
+      const names = dropped.map(d => `${d.name}（${fmtNT(d.price)}）`).join('、');
+      lines.push(`\n1. 項目先拆開處理：因為我這次預算有限，安全相關的項目今天一定會做；至於「${names}」，我可不可以先延後觀察，下個月再回來請您評估？`);
+    }
+    if (unclear.length){
+      lines.push(`\n2. 補齊模糊「一式」明細：單子上「${unclear.map(u => u.name).join('、')}」寫得比較籠統，方不方便幫我註記一下具體品牌、數量或包含的小工項？`);
+    }
+    hits.slice(0, 3).forEach((h, idx) => {
+      lines.push(`\n${dropped.length || unclear.length ? idx + 3 : idx + 1}. 關於「${h.title}」：${h.askShop}`);
+    });
+    if (!dropped.length && !unclear.length && !hits.length){
+      lines.push('\n目前這份單據項目與條文相對清楚，現場只需要記得請對方保留舊件／寫明完工日期即可！');
+    }
+    lines.push('\n（最後一句收尾：謝謝師傅／老闆，如果這幾點沒問題我們再動工或簽名！）');
+  } else {
+    lines.push(`【LINE 傳給${audience === 'pm' ? '廠商／業務' : '房東／HR／商家'}的禮貌協商訊息】`);
+    lines.push('您好～感謝您今天提供的文件與報價！我剛剛核對完內容，想有禮貌地請教並微調以下幾點，讓雙方合作更安心：');
+    let n = 1;
+    hits.forEach(h => {
+      lines.push(`\n${n++}. 【${h.title}】\n   ${h.askLine}`);
+    });
+    if (dropped.length){
+      const keepTotal = currentDoc.quoteItems.filter(q => q.keep).reduce((s, q) => s + q.price, 0);
+      lines.push(`\n${n++}. 【本次預算範圍調整】\n   考量預算，我們想先保留必要項目（合計 ${fmtNT(keepTotal)}），先略過「${dropped.map(d => d.name).join('、')}」，請問沒問題嗎？`);
+    }
+    if (!hits.length && !dropped.length){
+      lines.push('\n整份內容大致符合常規，只要再雙重確認交付時間與聯絡紀錄即可，謝謝您！');
+    }
+    lines.push('\n麻煩您協助更新後回傳一份給我確認，非常感謝您！');
+  }
+  $('#scriptText').value = lines.join('\n');
+}
+
+$$('#scriptTabs button').forEach(b => b.onclick = () => {
+  scriptTone = b.dataset.st;
+  $$('#scriptTabs button').forEach(x => x.classList.toggle('on', x.dataset.st === scriptTone));
+  updateScript();
+});
+
+$('#btnCopyScript').onclick = async () => {
+  const txt = $('#scriptText').value;
+  try{ await navigator.clipboard.writeText(txt); }
+  catch{ const t = document.createElement('textarea'); t.value = txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  toast('已複製協商腳本！可直接貼到 LINE 或照著唸');
+};
+$('#btnBackScan').onclick = () => showTab('scan');
+
+/* 下載防坑討論備忘圖卡（1080×1440 PNG） */
+$('#btnMemoPng').onclick = async () => {
+  if (!currentDoc) return;
+  const W = 1080, H = 1440;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const F = '"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif';
+
+  g.fillStyle = '#F7F5F0'; g.fillRect(0, 0, W, H);
+  // 頂部深海藍橫幅
+  g.fillStyle = '#1E3A5F'; g.fillRect(0, 0, W, 175);
+  try{ const lg = await loadImage('assets/logo.png'); g.drawImage(lg, 54, 40, 92, 92); }catch{}
+  g.fillStyle = '#FFFFFF'; g.font = `bold 48px ${F}`; g.textBaseline = 'middle';
+  g.fillText('看懂再簽 ClearSign｜檢查重點卡', 166, 74);
+  g.font = `26px ${F}`; g.fillStyle = '#CFE0F5';
+  g.fillText(`${currentDoc.docTitle.slice(0, 26)}　｜　${currentDoc.savedAt}`, 166, 126);
+
+  let y = 215;
+  // 報價省錢卡片
+  if (currentDoc.quoteItems.length){
+    const sum = currentDoc.quoteItems.reduce((s, q) => s + q.price, 0);
+    const orig = Math.max(currentDoc.quotedTotal || 0, sum);
+    const keep = currentDoc.quoteItems.filter(q => q.keep).reduce((s, q) => s + q.price, 0);
+    const saved = Math.max(0, orig - keep);
+    g.fillStyle = '#FFFFFF'; g.strokeStyle = '#DDD9CE'; g.lineWidth = 3;
+    g.beginPath(); g.roundRect(54, y, W - 108, 175, 22); g.fill(); g.stroke();
+    g.fillStyle = '#157F6E'; g.font = `bold 32px ${F}`; g.fillText('安全必換 × 砍價試算結果', 88, y + 48);
+    g.fillStyle = '#1F242B'; g.font = `bold 44px ${F}`;
+    g.fillText(`原價 ${fmtNT(orig)} ➔ 實付 ${fmtNT(keep)}`, 88, y + 106);
+    g.fillStyle = '#B91C1C'; g.font = `bold 32px ${F}`;
+    g.fillText(`可守住預算：${fmtNT(saved)}`, 88, y + 148);
+    y += 205;
+  }
+
+  // 法規警語卡片（最多顯示 4 條以保持整齊）
+  const hits = runRules(currentDoc, audience).slice(0, 4);
+  g.fillStyle = '#1E3A5F'; g.font = `bold 34px ${F}`;
+  g.fillText(`台灣法規與消保檢核重點（共 ${runRules(currentDoc, audience).length} 項）：`, 54, y + 20);
+  y += 56;
+  if (!hits.length){
+    g.fillStyle = '#E6F4F1'; g.beginPath(); g.roundRect(54, y, W - 108, 130, 18); g.fill();
+    g.fillStyle = '#157F6E'; g.font = `bold 32px ${F}`;
+    g.fillText('✓ 未檢出典型違法或霸王條款（簽前仍請核對細項）', 86, y + 66);
+    y += 160;
+  } else {
+    hits.forEach(h => {
+      g.fillStyle = h.level === 'red' ? '#FDECEC' : '#FEF4E4';
+      g.strokeStyle = h.level === 'red' ? '#EEBDBD' : '#F2D8AE';
+      g.lineWidth = 2.5;
+      g.beginPath(); g.roundRect(54, y, W - 108, 165, 18); g.fill(); g.stroke();
+      g.fillStyle = h.level === 'red' ? '#B91C1C' : '#C26A06';
+      g.font = `bold 31px ${F}`;
+      g.fillText(`${h.level === 'red' ? '🔴 紅燈' : '🟡 黃燈'}｜${h.title.slice(0, 25)}`, 84, y + 46);
+      g.fillStyle = '#1F242B'; g.font = `25px ${F}`;
+      g.fillText(h.reason.slice(0, 34), 84, y + 92);
+      g.fillText(h.reason.slice(34, 68), 84, y + 128);
+      y += 184;
+    });
+  }
+
+  g.fillStyle = '#5A6270'; g.font = `24px ${F}`;
+  g.fillText('本卡僅供事前溝通核對，不可替代正式法律諮詢。消保專線 1950｜勞工專線 1955', 54, H - 56);
+
+  const url = c.toDataURL('image/png');
+  const a = document.createElement('a'); a.download = 'ClearSign_防坑討論重點卡.png'; a.href = url; a.click();
+  $('#cardImg').src = url; $('#cardModal').classList.add('on');
+};
+$('#cardClose').onclick = () => $('#cardModal').classList.remove('on');
+
+/* =============================================================
+   8. 本機歷史紀錄（localStorage）
+   ============================================================= */
+function getHist(){ return store.get('clearsign-history', []); }
+function saveToHistory(doc){
+  const list = getHist().filter(x => x.id !== doc.id);
+  list.unshift(doc);
+  store.set('clearsign-history', list.slice(0, 15));
+}
+function renderHistory(){
+  const list = getHist();
+  let totalSaved = 0;
+  list.forEach(d => {
+    if (!d.quoteItems?.length) return;
+    const sum = d.quoteItems.reduce((s, q) => s + q.price, 0);
+    const orig = Math.max(d.quotedTotal || 0, sum);
+    const keep = d.quoteItems.filter(q => q.keep).reduce((s, q) => s + q.price, 0);
+    totalSaved += Math.max(0, orig - keep);
+  });
+  $('#histSummary').textContent = list.length ? `已累積檢查 ${list.length} 份文件 ｜ 透過刪減非急迫報價共守住：${fmtNT(totalSaved)}` : '';
+  $('#histList').innerHTML = list.length ? list.map((d, i) => {
+    const rCount = runRules(d, audience).filter(r => r.level === 'red').length;
+    return `<div class="hist-item">
+      <div><b>${esc(d.docTitle)}</b>
+        <div class="hint">${esc(d.savedAt)} ｜ ${rCount ? `<span style="color:var(--red);font-weight:700">${rCount} 項紅燈風險</span>` : '無紅燈陷阱'}${d.quoteItems?.length ? ` ｜ 估價單 ${d.quoteItems.length} 項` : ''}</div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn sm" data-open="${i}">重新開啟試算</button>
+        <button type="button" class="btn sm danger" data-del="${i}">${icon('trash')}</button>
+      </div>
+    </div>`;
+  }).join('') : '<div class="empty">目前還沒有檢查紀錄。先回第 1 步載入範例樣張體驗看看！</div>';
+}
+$('#histList').addEventListener('click', e => {
+  const op = e.target.closest('[data-open]');
+  if (op){
+    const list = getHist();
+    currentDoc = list[+op.dataset.open]; currentImg = '';
+    renderReport(true); showTab('report'); return;
+  }
+  const dl = e.target.closest('[data-del]');
+  if (dl){
+    const list = getHist();
+    list.splice(+dl.dataset.del, 1); store.set('clearsign-history', list);
+    renderHistory(); toast('已刪除該筆紀錄');
+  }
+});
+$('#btnWipe').onclick = async () => {
+  if (!await ask('清空所有紀錄與設定', '將刪除此瀏覽器內儲存的所有檢查歷史與本機 Key，確定嗎？', '全部清空', true)) return;
+  ['clearsign-history','clearsign-key'].forEach(k => store.del(k));
+  localKey = ''; currentDoc = null; currentImg = '';
+  decideMode(); renderHistory(); renderReport(false);
+  toast('已清空所有本機紀錄與 Key');
+};
+
+/* =============================================================
+   9. 開發測試設定視窗
+   ============================================================= */
+function openSettings(){
+  $$('input[name=mode]').forEach(r => r.checked = r.value === settings.mode);
+  $('#keyInput').value = localKey; $('#modelSel').value = settings.model;
+  $('#setStatus').textContent = `雲端後端 /api/analyze：${serverOK ? '已連線可用' : '未偵測到（本機預覽或 GitHub Pages 時屬正常）'}｜目前模式：${{server:'雲端 AI', key:'本機 Key', demo:'模擬展示模式'}[effMode]}`;
+  $('#settings').classList.add('on');
+}
+$('#btnSettings').onclick = openSettings;
+$('#settings').onclick = e => { if (e.target.id === 'settings') $('#settings').classList.remove('on'); };
+$('#btnSaveSet').onclick = () => {
+  settings.mode = ($$('input[name=mode]').find(r => r.checked) || {}).value || 'auto';
+  settings.model = $('#modelSel').value;
+  localKey = $('#keyInput').value.trim();
+  store.set('clearsign-settings', settings);
+  localKey ? store.set('clearsign-key', localKey) : store.del('clearsign-key');
+  decideMode(); $('#settings').classList.remove('on'); toast('設定已儲存');
+};
+$('#btnForgetKey').onclick = () => { localKey = ''; $('#keyInput').value = ''; store.del('clearsign-key'); decideMode(); toast('已刪除本機 Key'); };
+
+/* =============================================================
+   10. 啟動
+   ============================================================= */
+(async () => {
+  decideMode();
+  await detectServer();
+  decideMode();
+})();
+</script>
+</body>
+</html>
